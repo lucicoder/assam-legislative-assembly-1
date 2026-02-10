@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Assam Legislative Assembly | Gamosa Theme</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --gamosa-red: #E41B17;
+            --off-white: #fdfdfb;
+            --border-width: 10px;
+        }
+
+         body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background-color: var(--off-white);
+            border-left: var(--border-width) solid var(--gamosa-red);
+            border-right: var(--border-width) solid var(--gamosa-red);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+      .top-lines{
+        background: white;
+      }
+        .top-lines div {
+            height: 2px;
+            background: var(--gamosa-red);
+        }
+
+        .top-lines div + div {
+            margin-top: 5px;
+        }
+        /* HEADER */
+        header {
+            background: white;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom: 3px double var(--gamosa-red);
+        }
+
+        header img {
+            height: 90px;
+            margin-bottom: 20px;
+        }
+        .title h3 {
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+            color: var(--gamosa-red);
+            text-transform: uppercase;
+        }
+
+        .title h4 {
+            margin: 0;
+            font-size: 32px;
+            letter-spacing: 2px;
+            color: var(--gamosa-red);
+            text-transform: uppercase;
+        }
+
+        /* NAV - Gamosa Red Bar */
+        nav {
+            
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            color: #E41B17;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 600;
+            font-size: 16px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+            opacity: 0.8;
+        }
+
+        /* SECTIONS */
+        .content-container {
+            flex: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 28px;
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--gamosa-red);
+        }
+
+
+
+        /* GRID STYLES */
+        .language-grid,
+        .assembly-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-bottom: 5px solid var(--gamosa-red);
+            /* Gamosa accent */
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        
+
+        /* FOOTER - Black base with red top border */
+        footer {
+            background: #1a1a1a;
+            color: #ddd;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+            border-top: 5px solid var(--gamosa-red);
+        }
+
+        #backBtn,
+        #homeBtn {
+            display: none;
+            margin-right: auto;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="top-lines">
+    <div></div>
+    <div></div>
+</div>
+</div>
+    <header>
+        <img src="https://cms.neva.gov.in/NeVA/NeVA/FileStructure//HouseLogo/AS.png" alt="Logo">
+        <div class="title">
+            <h3>WELCOME TO THE DIGITAL MUSEUM</h3>
+            <h4>ASSAM LEGISLATIVE ASSEMBLY</h4>
+        </div>
+    </header>
+
+    <nav>
+        <a id="backBtn" onclick="goBack()">← Back</a>
+        <a id="homeBtn" onclick="goHome()">Home</a>
+       
+    </nav>
+
+    <div class="content-container">
+        <section id="languageSection">
+            <h1>Select Your Preferred Language</h1>
+            <div class="language-grid">
+                <div class="card" onclick="goToAssembly()">অসমীয়া (ASSAMESE)</div>
+                <div class="card" onclick="goToAssembly()">बड़ो (BORO)</div>
+                <div class="card" onclick="goToAssembly()">ENGLISH</div>
+            </div>
+        </section>
+
+        <section id="assemblySection" class="hidden">
+            <h1>Assam Legislative Assemblies</h1>
+            <div class="assembly-grid">
+                <a href="assam_15th_members_cards.html" class="card">15th Legislative Assembly</a>
+                <a href="assam_14th_members_cards.html" class="card">14th Legislative Assembly</a>
+                <a href="#" class="card">13th Legislative Assembly</a>
+                <a href="#" class="card">12th Legislative Assembly</a>
+                <a href="#" class="card">11th Legislative Assembly</a>
+                <a href="#" class="card">10th Legislative Assembly</a>
+                <a href="#" class="card">9th Legislative Assembly</a>
+                <a href="#" class="card">8th Legislative Assembly</a>
+                <a href="#" class="card">7th Legislative Assembly</a>
+                <a href="#" class="card">6th Legislative Assembly</a>
+                <a href="#" class="card">5th Legislative Assembly</a>
+                <a href="#" class="card">4th Legislative Assembly</a>
+                <a href="#" class="card">3rdegislative Assembly</a>
+                <a href="#" class="card">2nd Legislative Assembly</a>
+                <a href="#" class="card">1st Legislative Assembly</a>
+
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        © Assam Legislative Assembly | Government of Assam <br>
+        <small>Designed with Gamosa Heritage Theme</small>
+    </footer>
+
+    <script>
+        // Check if we should show assembly section on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('view') === 'assembly') {
+                goToAssembly();
+            }
+        });
+
+        function goToAssembly() {
+            document.getElementById("languageSection").classList.add("hidden");
+            document.getElementById("assemblySection").classList.remove("hidden");
+            document.getElementById("backBtn").style.display = "inline-block";
+            window.scrollTo(0, 0);
+        }
+
+       
+        function goHome() {
+            history.pushState({ page: "home" }, "", "#home");
+
+            assemblySection.classList.add("hidden");
+            languageSection.classList.remove("hidden");
+
+            backBtn.style.display = "none";
+            homeBtn.style.display = "none";
+        }
+
+        function goBack() {
+          goHome();
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>14th Assam Legislative Assembly – Members</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===== NIC / NEVA BASE ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gamosa-red: #E41B17;
+            --off-white: #fdfdfb;
+            --border-width: 10px;
+        }
+
+
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background-color: var(--off-white);
+            border-left: var(--border-width) solid var(--gamosa-red);
+            border-right: var(--border-width) solid var(--gamosa-red);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TOP GAMOSA LINES */
+        .top-lines div {
+            height: 2px;
+            background: var(--gamosa-red);
+        }
+
+        .top-lines div+div {
+            margin-top: 6px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: white;
+            color: #E41B17;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+
+            text-align: center;
+            border-bottom: 3px double var(--gamosa-red);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+            font-size: 30px;
+        }
+
+        .header h2 {
+            font-size: 25px;
+            font-family: 'Times New Roman', Times, serif;
+            letter-spacing: 2px;
+            color: var(--gamosa-red);
+            opacity: 0.9;
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+
+            color: #E41B17;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 600;
+            font-size: 16px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        #backBtn {
+            margin-right: auto;
+            margin-left: 0;
+            font-size: 16px;
+            display: inline-block;
+        }
+
+        /* ===== FILTER BAR ===== */
+        .controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-left: auto;
+            padding: 10px;
+        }
+
+        /* Base style for inputs and selects */
+        .controls input,
+        .controls select {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-family: 'Georgia', serif;
+            border-radius: 4px;
+            /* More professional than full round */
+            border: 1px solid #ddd;
+            background: #fff;
+            color: #333;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        /* Focus effect for inputs */
+        .controls input:focus,
+        .controls select:focus {
+            border-color: var(--gamosa-red);
+            box-shadow: 0 0 0 3px rgba(228, 27, 23, 0.1);
+        }
+
+        /* ELEGANT BUTTON STYLE */
+        .controls button {
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+
+            /* Gamosa Red Theme */
+            background: var(--gamosa-red);
+            color: white;
+            border: 1px solid var(--gamosa-red);
+
+            /* Subtle depth */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* HOVER INTERACTION */
+        .controls button:hover {
+            background: #c21511;
+            /* Slightly darker red */
+            border-color: #c21511;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(228, 27, 23, 0.3);
+        }
+
+        /* ACTIVE/CLICK EFFECT */
+        .controls button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== GRID ===== */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            padding: 30px;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* ===== CARD ===== */
+        .member-card {
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            border: 1px solid #E41B17;
+            text-align: center;
+            position: relative;
+        }
+
+        .view-btn {
+            background: transparent;
+            color: var(--gamosa-red);
+            border: 1.5px solid var(--gamosa-red);
+            padding: 8px 20px;
+            font-family: 'Georgia', serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+            /* Slight rounding for elegance, not a full pill */
+        }
+
+        .view-btn:hover {
+            background-color: var(--gamosa-red);
+            color: white;
+            box-shadow: 0 4px 8px rgba(228, 27, 23, 0.2);
+            transform: translateY(-2px);
+            /* Subtle lift effect */
+        }
+
+        .view-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Optional: Center the button within its paragraph */
+        p {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .member-card img {
+            width: 120px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #E41B17;
+        }
+
+        .member-card h3 {
+            font-size: 16px;
+            margin: 8px 0 4px;
+            color: #E41B17;
+        }
+
+        .party {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .BJP {
+            background: #FF9800;
+        }
+
+        .INC {
+            background: #1976D2;
+            color: white;
+        }
+
+        .AIUDF {
+            background: #2E7D32;
+            color: white;
+        }
+
+        .AGP {
+            background: #6A1B9A;
+            color: white;
+        }
+
+        .BPF {
+            background: #00838F;
+            color: white;
+        }
+
+        .IND {
+            background: #455A64;
+            color: white;
+        }
+
+        .constituency {
+            display: block;
+            margin-top: 6px;
+            background: #ECEFF1;
+            padding: 4px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .highlight {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #D32F2F;
+            color: white;
+            font-size: 11px;
+            padding: 3px 7px;
+            border-radius: 6px;
+        }
+
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            .controls {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            .member-card {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:700px) {
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--off-white);
+            width: 100%;
+            max-width: 650px;
+            position: relative;
+            border-top: 8px solid var(--gamosa-red);
+            border-bottom: 8px solid var(--gamosa-red);
+            padding: 40px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            color: var(--gamosa-red);
+            cursor: pointer;
+        }
+
+        .modal-info h2 {
+            color: var(--gamosa-red);
+            margin-top: 0;
+            font-family: 'Times New Roman', serif;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .info-row {
+            margin: 12px 0;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #777;
+            text-transform: uppercase;
+            font-size: 11px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .view-btn {
+            margin-top: 15px;
+            background: transparent;
+            color: var(--gamosa-red);
+            border: 1px solid var(--gamosa-red);
+            padding: 6px 16px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .view-btn:hover {
+            background: var(--gamosa-red);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-lines">
+        <div></div>
+        <div></div>
+    </div>
+    <!-- HEADER -->
+    <div class="header">
+        <div>
+            <h1>DIGITAL MUSEUM</h1>
+            <h2> 14th ASSEMBLY MEMBERS DIRECTORY</h2>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search name / Party">
+
+            <select id="partyFilter">
+                <option value="all">All Parties</option>
+                <option value="BJP">BJP</option>
+                <option value="INC">INC</option>
+                <option value="AIUDF">AIUDF</option>
+                <option value="AGP">AGP</option>
+                <option value="BPF">BPF</option>
+                <option value="IND">Independent</option>
+            </select>
+
+            <select id="districtFilter">
+                <option value="all">All Districts</option>
+                <option value="Kamrup">Kamrup</option>
+                <option value="Dibrugarh">Dibrugarh</option>
+                <option value="Kokrajhar">Kokrajhar</option>
+                <!-- add more districts -->
+            </select>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <a id="backBtn" onclick="goBack()">← Back</a>
+        <a onclick="goHome()">Home</a>
+    </nav>
+
+    <!-- MEMBERS -->
+    <div class="content-container">
+
+        <div class="members-grid">
+            <div class="member-card" data-name="Sri Abdul Hai Nagori" data-party="INC"
+                data-district="ABHAYAPURI NORTH -[34]- Bongaigaon" data-dob="01 Mar 1960" data-father="Eusub Ali"
+                data-address="Village Monakosha Nachanguri, Po. Goraimari P.S. Manikpur in the district of Bongaigaon Assam-783390">
+                <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/02_21_2019_04_21_55.jpg" alt="Nagori">
+                <h3>Sri Abdul Hai Nagori</h3>
+                <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+                <p><button class="view-btn" onclick="openProfile(this)">view more</button></p>
+            </div>
+
+
+            <div class="member-card" data-name="Sri Abdur Rahim Ajmal" data-party="AIUDF"
+                data-district="JAMUNAMUKH -[90]- Hojai" data-dob="01 Jun 1985"
+                data-address="Ajmal House, Village-Dankigaon, P.O.Gopal Nagar, P.S.-Hojai, District-Hojai, Assam."
+                data-father="Maulana Badruddin Ajmal">
+                <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_05_00_53.jpg" alt="Ajmal">
+                <h3>Sri Abdur Rahim Ajmal</h3>
+                <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+                <br> <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </div>
+      
+        <div class="member-card" data-name="Shri Abdur Rashid Mandal" data-party="INC" data-district="Goalpara West -[38]- Goalpara
+
+" data-dob="28 Jan 1963
+" data-father="Late Santesh Ali Mandal
+" data-address="Village-Chakla-Dhumbandha, P.O.-Bashbari, P.S.-Bagun, District-Goalpara (Assam)">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/05_22_2019_02_05_43.jpg"
+                alt="Shri Abdur Rashid Mandal">
+            <h3>Shri Abdur Rashid Mandal</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Abul Kalam Azad" data-party="AIUDF"
+            data-district="Bhabanipur -[41]- Barpeta" data-dob="01 Oct 1964" data-father="Late Haji Hussain Ali"
+            data-address="Village-Porabharal, P.O.-Sukmanah,P.S.-Barpeta, District-Barpeta (Assam), Pin-781316">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_03_01_47.jpg"
+                alt="Sri Abul Kalam Azad">
+            <h3>Sri Abul Kalam Azad</h3>
+            <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Abul Kalam Rasheed Alam" data-party="INC"
+            data-district="Goalpara East -[37]- Goalpara" data-dob="01 Jan 1972" data-father="Late Pashan Ali"
+            data-address="Kismatpur, Ward No.-14, P.O.-Goalpara (Baladmari), District-Goalpara (Assam) Pin-783121">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/05_22_2019_01_56_54.jpg"
+                alt="Sri Abul Kalam Rasheed Alam">
+            <h3>Sri Abul Kalam Rasheed Alam</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Ajanta Neog" data-party="INC" data-district="Golaghat -[95]- Golaghat"
+            data-dob="03 Jul 1963" data-father="Late Sasadhar Das"
+            data-address="M-13, MINISTER COLONY, DISPUR, GUWAHATI-781006">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/08_26_2024_07_58_17.png"
+                alt="Shri Ajanta Neog">
+            <h3>Shri Ajanta Neog</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Amar Chand Jain" data-party="BJP" data-district="Katigora -[15]- Cachar"
+            data-dob="05 Jul 1982" data-father="Late Tularam Jain"
+            data-address="P.O.-Katirail, Vill.-Mohanpur Pt-II, P.S.-Katigorah, District-Cachar, Assam Pin-788804">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_28_2018_03_38_58.jpg"
+                alt="Sri Amar Chand Jain">
+            <h3>Sri Amar Chand Jain</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Aminul Islam" data-party="AIUDF" data-district="DHING -[83]- Nagaon"
+            data-dob="30 Sep 1971" data-father="Mufti Md. Khairul Islam"
+            data-address="Parmaibheti, P.O.-Dagaon, P.S.-Juria District-Nagaon (Assam)">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/08_22_2024_03_25_13.jpg"
+                alt="Shri Aminul Islam">
+            <h3>Shri Aminul Islam</h3>
+            <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Ananta Kumar Malo" data-party="AIUDF"
+            data-district="ABHAYAPURI SOUTH -[35]- Bongaigaon" data-dob="22 May 2019"
+            data-father="Late Makhan Chandra Malo"
+            data-address="Village-Chalantapara Part-1, P.O.-Chalantapara, P.S.-Jogighopa,Dist-Bongaigaon, Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_08_2019_02_10_39.jpg"
+                alt="Sri Ananta Kumar Malo">
+            <h3>Sri Ananta Kumar Malo</h3>
+            <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Smt. Angoorlata Deka" data-party="BJP"
+            data-district="Batadroba -[84]- Nagaon" data-dob="31 Jan 1986" data-father="Shri Atul Deka"
+            data-address="Village-Sunaruguri, P.O.-Kapahera, P.S.-Mikirbheta, District-Morigaon (Assam) Pin-782103">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_04_25_14.jpg"
+                alt="Smt. Angoorlata Deka">
+            <h3>Smt. Angoorlata Deka</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Anwar Hussain Laskar" data-party="AIUDF"
+            data-district="Hailakandi -[6]- Hailakandi" data-dob="01 May 1971" data-father="Late Moinul Hoque Laskar"
+            data-address="Hailakandi Town, Ward No-4, Rabindra Sarani road, P.O.&P.S.-Hailakandi, District-Hailakandi (Assam), Pin-788151">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_19_2018_06_22_48.jpg"
+                alt="Sri Anwar Hussain Laskar">
+            <h3>Sri Anwar Hussain Laskar</h3>
+            <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Ashok Kumar Singhi" data-party="BJP"
+            data-district="Bilasipara East -[27]- Dhubri" data-dob="05 Jan 1964" data-father="Late Jaichand Lal Singhi"
+            data-address="Ward No.-14, BTC Road, P.O.-Bilasipara, District-Dhubri (Assam) Pin-783348">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/02_01_2019_01_20_18.jpg"
+                alt="Sri Ashok Kumar Singhi">
+            <h3>Sri Ashok Kumar Singhi</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Ashok Sharma" data-party="BJP" data-district="Nalbari -[59]- Nalbari"
+            data-dob="28 May 2019" data-father="Late Lakshmi Kanta Sharma"
+            data-address="Barkura,P.O.-Balikaria,Dist.-Nalbari (Assam)">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_05_47_48.JPG"
+                alt="Sri Ashok Sharma">
+            <h3>Sri Ashok Sharma</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Ashok Singhal" data-party="BJP"
+            data-district="DHEKIAJULI -[71]- Sonitpur" data-dob="29 Dec 1968" data-father="Late Paramanand Singhal"
+            data-address="Late Lakshmi Kanta Sharma">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_05_47_48.JPG"
+                alt="Shri Ashok Singhal">
+            <h3>Shri Ashok Singhal</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Ashwini Ray Sarkar" data-party="BJP"
+            data-district="Golakganj -[25]- Dhubri" data-dob="30 Jun 1972" data-father="Sri Kalikanta Ray Sarkar"
+            data-address="Village-Chagalia, P.O.-Chagalia District-Dhubri">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/01_01_2019_04_49_01.jpg"
+                alt="Sri Ashwini Ray Sarkar">
+            <h3>Sri Ashwini Ray Sarkar</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Atul Bora" data-party="BJP"
+            data-district="Dispur -[52]- Kamrup Metropolitan" data-dob="07 Apr 1960"
+            data-father=" Late Durlav Chandra Bora"
+            data-address="Hatigarh,(Hill Side), Karbi Path, Devagiri Upa-path,P.O.-Bamunimaidam, P.S.-Geetanagar, Guwahati-21 District-Kamrup(M),Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_01_41_46.jpg"
+                alt="Shri Atul Bora">
+            <h3>Shri Atul Bora</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Aziz Ahmed Khan" data-party="AIUDF"
+            data-district="KARIMGANJ SOUTH -[4]- Sribhumi" data-dob="19 Dec 2018" data-father="Mozir Uddin Ahmed"
+            data-address="Vill-Farampasha P.O.Nilam bazar P.S.Nilambazar, Dist -Karimganji">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_19_2018_06_08_04.jpg"
+                alt="Sri Aziz Ahmed Khan">
+            <h3>Sri Aziz Ahmed Khan</h3>
+            <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Bhabendra Nath Bharali" data-party="AGP"
+            data-district="Dergaon -[97]- Golaghat" data-dob="01 Mar 1958" data-father="Lt. Ghana Kt. Bharali"
+            data-address="KARIMGANJ SOUTH -[4]- Sribhumi">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/08_30_2024_12_01_39.jpeg"
+                alt="Shri Bhabendra Nath Bharali">
+            <h3>Shri Bhabendra Nath Bharali</h3>
+            <div class="party AGP">ASSAM GANA PARISHAD</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Bhabesh Kalita" data-party="BJP" data-district="Rangiya -[57]- Kamrup
+
+" data-dob="01 Mar 1972
+" data-father="Late Hangsha Ram Deka
+" data-address="Sutarkuchi, P.O.-Bhomalahati, Dist.Kamrup, Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_25_2019_01_17_14.jpg"
+                alt="Shri Bhabesh Kalita">
+            <h3>Shri Bhabesh Kalita</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Bhaskar Sharma" data-party="BJP" data-district="Margherita -[124]- Tinsukia
+
+" data-dob="20 Jan 1969
+" data-father="Late Ranga Lal Sharma
+" data-address="House No. 53, Old MLA Hostel, Dispur, Guwahati-781006.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_05_2019_11_46_12.jpg"
+                alt="Shri Bhaskar Sharma">
+            <h3>Shri Bhaskar Sharma</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Bhubon Pegu" data-party="IND" data-district="Jonai -[114]- Dhemaji
+
+" data-dob="20 Dec 1970
+" data-father="Late Khagen Pegu
+" data-address="Village-Socity ,Ward No 11, P.O.-Silapathar ,P.s.-Silapathar ,Dist.-Dhemaji , Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_04_06_08.jpg"
+                alt="Shri Bhubon Pegu">
+            <h3>Shri Bhubon Pegu</h3>
+            <div class="party IND">INDEPENDENT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Bimal Borah" data-party="BJP" data-district="Tingkhong -[119]- Dibrugarh
+
+" data-dob="Tingkhong -[119]- Dibrugarh
+
+" data-father="Late Hariprasad Borah
+" data-address="Vill. 2 No. Keseruguri, P.S. Tingkhang, Sub-Division: Tingkhang, District- Dibrugarh, Assam-786612.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_02_34_49.jpg"
+                alt="Shri Bimal Borah">
+            <h3>Shri Bimal Borah</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Binanda Kumar Saikia" data-party="BJP" data-district="Sipajhar -[66]- Darrang
+
+" data-dob="01 Apr 1964" data-father="Late Harendra Nath Saikia
+" data-address="Village & P.O.-Duni, P.S.-Sipajhar, District-Darrang (Assam)
+">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_02_34_49.jpg"
+                alt="Sri Binanda Kumar Saikia">
+            <h3>Sri Binanda Kumar Saikia</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Binod Hazarika" data-party="BJP" data-district="Chabua -[121]- Dibrugarh
+
+" data-dob="11 Nov 1977
+" data-father="Late Lalit Hazarika
+" data-address="Niz Chabua (Near Montfort school) P.O. & P.S - Chabua District-Dibrugarh,Assam Pin-786184">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_12_59_33.jpg"
+                alt="Shri Binod Hazarika">
+            <h3>Shri Binod Hazarika</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Bir Bhadra Hagjer" data-party="BJP" data-district="Haflong -[16]- Dima Hasao
+
+" data-dob="18 Feb 1951
+" data-father="Late Joy Bhadra Hagjer
+" data-address="House No-82, Sugam Path, 10 West By-Lane, R.G.B. Road, Guwahati, Pin-781024 Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_28_2018_03_47_25.jpg"
+                alt="Sri Bir Bhadra Hagjer">
+            <h3>Sri Bir Bhadra Hagjer</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Biswajit Daimary" data-party="BJP" data-district="Panery -[64]- Udalguri
+
+" data-dob="04 Feb 1971
+" data-father="Surendra Daimary
+" data-address="Village No. 5, Suagpur, P.O.-Suagpur, P.S. Goreswar Dist.- Baksa, Bodoland, Assam, Pin - 781366">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/04_28_2022_05_23_08.jpg"
+                alt="Shri Biswajit Daimary">
+            <h3>Shri Biswajit Daimary</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Bolin Chetia" data-party="BJP" data-district=Sadiya -[126]-
+            Tinsukia " data-dob=" 16 Jul 1969 "
+            data-father=" Shri Sumeswar Chetia " data-address=" Makum Jyotinagar, P.O.-Makum, P.S.-Makum,
+            District-Tinsukia, Pin-786170">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_05_2019_10_53_56.jpg"
+                alt="Shri Bolin Chetia">
+            <h3>Shri Bolin Chetia</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Brindaban Goswami" data-party="AGP" data-district="Tezpur -[73]- Darrang
+
+" data-dob="27 May 2019
+" data-father="Late Tulshi Goswami
+" data-address="Ward No. 19, Jyotiban, Chandmari, Tezpur, PO. Tezpur 784001 Dist. Sonitpur, Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_01_34_35.jpg"
+                alt="Sri Brindaban Goswami">
+            <h3>Sri Brindaban Goswami</h3>
+            <div class="party AGP">ASSAM GANA PARISHAD</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Chakradhar Gogoi" data-party="BJP" data-district="Moran -[115]- Dibrugarh
+
+" data-dob="01 Jan 1971
+" data-father="Shri Monikanta Gogoi
+" data-address="Moran Kushal Nagar, P.O.-Moranhat, District-Dibrugarh, Assam Pin-785670">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/09_13_2024_01_35_16.jpeg"
+                alt="Shri Chakradhar Gogoi">
+            <h3>Shri Chakradhar Gogoi</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Chandan Brahma" data-party="BPF" data-district="SIDLI -[31]- Kokrajhar
+
+" data-dob="01 Feb 2019
+" data-father="LATE HIREN BRAHMA
+" data-address="64, NILIBARI UNDER POST OFFICE SIMALGURI CHIRANG BTAD ASSAM-783381">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/02_01_2019_05_49_02.JPG"
+                alt="Sri Chandan Brahma">
+            <h3>Sri Chandan Brahma</h3>
+            <div class="party BPF">BODOLAND PEOPLE'S FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Charan Boro" data-party="BPF" data-district="Mazbat -[70]- Udalguri
+
+" data-dob="01 Jul 1979
+" data-father="Late Nabin Boro
+" data-address="Udalguri Town, Ward No.-5, Near Weekly Market (Hirembapar) P.O.-Udalguri, District-Udalguri">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_04_30_50.jpg"
+                alt="Shri Charan Boro">
+            <h3>Shri Charan Boro</h3>
+            <div class="party BPF">BODOLAND PEOPLE'S FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Debabrata Saikia" data-party="INC" data-district="Nazira -[104]- Sivasagar
+
+" data-dob="04 Dec 1964" data-father="Late Hiteswar Saikia
+" data-address="Borduarmukh ,Simaluguri, Nazira, Dist.Sivasagar,785684">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_05_2019_11_06_39.jpg"
+                alt="Shri Debabrata Saikia">
+            <h3>Shri Debabrata Saikia</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Debananda Hazarika" data-party="BJP" data-district="Bihpuria -[109]- Lakhimpur
+
+" data-dob="01 Jan 1953
+" data-father="Late Domborudhar Hazarika
+" data-address="House No.-34, Byelane-1, Ajanta Path, Survey, Guwahati-781028">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_04_39_33.jpg"
+                alt="Sri Debananda Hazarika">
+            <h3>Sri Debananda Hazarika</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Dilip Kumar Paul" data-party="BJP" data-district="Silchar -[9]- Cachar
+
+" data-dob="19 Mar 1956
+" data-father="Late Sachindra Kumar Paul
+" data-address="Maulavi Road, Ambikapatty, Silchar, Pin 788004, Assam.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_20_2018_04_46_34.jpg"
+                alt="Sri Dilip Kumar Paul">
+            <h3>Sri Dilip Kumar Paul</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri DIMBESWAR DAS" data-party="BJP" data-district="Raha -[82]- Nagaon
+
+" data-dob="27 May 2019
+" data-father="LATE HOMESWAR DAS
+" data-address="RAHA TOWN WARD NO-5,PO-RAHA,DIST-NAGAON,ASSAM,PIN-782103">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_01_38_08.jpg"
+                alt="Sri DIMBESWAR DAS">
+            <h3>Sri DIMBESWAR DAS</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Dipak Kumar Rabha" data-party="BJP" data-district="Dudhnai -[36]- Goalpara
+
+" data-dob="12 Jan 1975
+" data-father="Late Tarun Ch. Rabha
+" data-address="Vill. Maju Borgum, P.O. Damra, P.S. Dudhnoi, Dist. Goalpara, Assam, PIN-783122.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/05_22_2019_01_45_36.jpg"
+                alt="Sri Dipak Kumar Rabha">
+            <h3>Sri Dipak Kumar Rabha</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Durga Bhumij" data-party="INC" data-district="Doom Dooma -[125]- Tinsukia
+
+" data-dob="01 Jan 1968
+" data-father="Late Banamali Bhumij
+" data-address="Milan Tritha, Doom Dooma Tinsukia, Pin-786153">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_05_2019_11_00_51.jpg"
+                alt="Sri Durga Bhumij">
+            <h3>Sri Durga Bhumij</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Emmanuel Mosahary" data-party="BPF" data-district="Tamulpur -[58]- Baksa
+
+" data-dob="01 Nov 1963
+" data-father="Late Kamala Kanta
+" data-address="Village-Hortola, P.O.-Patkijuli, District-Baksa, Assam Pin-781360">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_25_2019_01_06_22.jpg"
+                alt="Sri Emmanuel Mosahary">
+            <h3>Sri Emmanuel Mosahary</h3>
+            <div class="party BPF">BODOLAND PEOPLE'S FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Ganesh Kumar Limbu" data-party="BJP" data-district="Barchalla -[72]- Sonitpur
+
+" data-dob="28 Oct 1971
+" data-father="Late Padam Bahadur Limbu
+" data-address="VILLAGE -GANGAPUR, P.O.-GORMARA, PS-DHEKIAJULI, MOUZA- DHEKIAJULI, DIST- SONITPUR, ASSAM, PIN- 784110">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_02_56_11.jpg"
+                alt="Shri Ganesh Kumar Limbu">
+            <h3>Shri Ganesh Kumar Limbu</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Gunindra Nath Das" data-party="AGP" data-district="BARPETA -[43]- Barpeta
+
+" data-dob="27 May 2019
+" data-father="Late Satish Chandra Das
+" data-address="Amolapatty, Barpeta Ward No. 5, Mouza Barpeta, PS & Dist. Barpeta, Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_01_05_20.jpg"
+                alt="Sri Gunindra Nath Das">
+            <h3>Sri Gunindra Nath Das</h3>
+            <div class="party AGP">ASSAM GANA PARISHAD</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Gurujyoti Das" data-party="BJP" data-district="Mangaldoi -[67]- Darrang
+
+" data-dob="28 May 2019
+" data-father="Jagat Das
+" data-address="Vill. Mohanpur, PO. Howly Mohanpur, PS. Mangaldai, Dist. Darrang, Assam, Pin 784529">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_04_40_43.jpg"
+                alt="Sri Gurujyoti Das">
+            <h3>Sri Gurujyoti Das</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Hafiz Bashir Ahmed" data-party="AIUDF" data-district="Bilasipara West -[26]- Dhubri
+
+" data-dob="01 Aug 1960
+" data-father="LT. HAFIZ NOOR AHMED
+" data-address="Vill-Anandanagar, P.o. Bilasipara, Dist. Dhubri - Assam.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/01_01_2019_05_12_03.JPG"
+                alt="Shri Hafiz Bashir Ahmed">
+            <h3>Shri Hafiz Bashir Ahmed</h3>
+            <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Hemanta Biswa Sarma" data-party="BJP" data-district="Jalukbari -[51]- Kamrup Metropolitan
+
+" data-dob="01 Feb 1969
+" data-father="Late Kailash Nath Sarma
+" data-address="HOUSE NO-15,UDAY PATH,R G BARUAH ROAD,GUWAHATI -781024p">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_02_16_25.jpg"
+                alt="Sri Hemanta Biswa Sarma">
+            <h3>Sri Hemanta Biswa Sarma</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Dr. Himanta Biswa Sarma" data-party="INC" data-district="Dispur -[52]- Kamrup Metropolitan
+
+" data-dob="01 Feb 1969
+" data-father="LATE Kailash Nath Sarma
+" data-address="Adarshapur By Lane 2, Kahilipara, Guwahati">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/08_28_2024_05_48_11.jpg"
+                alt="Dr. Himanta Biswa Sarma">
+            <h3>Dr. Himanta Biswa Sarma</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Ilias Ali" data-party="INC" data-district="Dalgaon -[68]- Darrang
+
+" data-dob="09 Nov 1959
+" data-father="Late Idrish Ali
+" data-address="Kharupetia, Ward No.-7, P.O. - Kharupetia, P.S. -Dalgaon, Dist.-Darrang (Assam).">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_04_32_42.JPG"
+                alt="Sri Ilias Ali">
+            <h3>Sri Ilias Ali</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Jakir Hussain Sikdar" data-party="INC" data-district="Sarukhetri -[46]- Barpeta
+
+" data-dob="01 Jun 1980
+" data-father="Late Abdul Jalil Sikdar
+" data-address="Vill.-Kuriha, P.O.-Kayakuchi,P.S.-Barpeta, District-Barpeta (Assam), Pin-781352 Mobile No.-94357-65057, 99546-15123">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_04_07_13.jpg"
+                alt="Shri Jakir Hussain Sikdar">
+            <h3>Shri Jakir Hussain Sikdar</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Jamal Uddin Ahmed" data-party="INC" data-district="Badarpur -[5]- Sribhumi
+
+" data-dob="12 Jun 1954
+" data-father="Haji Nojib Ali
+" data-address="Maizdihi B.S.F. Camp road, Karimganj.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_19_2018_06_15_19.JPG"
+                alt="Sri Jamal Uddin Ahmed">
+            <h3>Sri Jamal Uddin Ahmed</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Jogen Mohan" data-party="BJP" data-district="Mahmara -[105]- Sivasagar
+
+" data-dob="01 Nov 1963
+" data-father="Late Puneswar Mohan
+" data-address="Vill: Jyotipur, Moranhat, P.O.-Moranhat, P.S- Moranhat, District-Charaideo, PIN-785670">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/09_13_2024_01_49_48.jpeg"
+                alt="Shri Jogen Mohan">
+            <h3>Shri Jogen Mohan</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Joyram Engleng" data-party="BJP" data-district="HOWRAGHAT -[18]- Karbi Anglong
+
+" data-dob="28 Dec 2018
+" data-father="Moniram Engleng
+" data-address="Vill- Dalimbari Gaon (1), Po-Gaspara, Pin-782425, Ps-Baithalangso, Dist- Karbi Anglong, Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_28_2018_04_26_06.jpg"
+                alt="Sri Joyram Engleng">
+            <h3>Sri Joyram Engleng</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Kamal Shing Narzary" data-party="BPF" data-district="Bijni -[33]- Chirang
+
+" data-dob="01 Aug 1960
+" data-father=""
+            data-address="No.2 Bhetagaon (Kabulibagan, Bijni Town Ward No. 1) P.O.Bijni, P.S. Bijni,Dist:Chirang(BTAD) Assam PIN:783390">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/02_21_2019_03_22_39.JPG"
+                alt="Sri Kamal Shing Narzary">
+            <h3>Sri Kamal Shing Narzary</h3>
+            <div class="party BPF">BODOLAND PEOPLE'S FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Kamalakhya Dey Purkayastha" data-party="INC" data-district="KARIMGANJ NORTH -[3]- Sribhumi
+
+" data-dob="21 Sep 1977
+" data-father="Late Kaushik Ranjan Dey Purkayastha" data-address="Subhash Nagar, P.O. & Dist Karimganj-788710">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_19_2018_06_00_31.JPG"
+                alt="Shri Kamalakhya Dey Purkayastha">
+            <h3>Shri Kamalakhya Dey Purkayastha</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Kamali Basumatary" data-party="BPF" data-district="Panery -[64]- Udalguri
+
+" data-dob="12 Apr 1957
+" data-father="Late Sombar Basumatary
+" data-address="Vill. Nagachuba, P.O. Paschimpatala, Dist. Udalguri, BTAD, Assam.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_04_50_13.JPG"
+                alt="Sri Kamali Basumatary">
+            <h3>Sri Kamali Basumatary</h3>
+            <div class="party BPF">BODOLAND PEOPLE'S FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Keshab Mahanta" data-party="AGP" data-district="KALIABOR -[89]- Nagaon
+
+" data-dob="06 Jul 1959
+" data-father="Late Kamal Chandra Mahanta
+" data-address="Government Qtr.No.11, Minister Colony, P.S. Dispur, P.O. Assam Sachivalaya, Guwahati 781006, Assam.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_05_12_05.jpg"
+                alt="Shri Keshab Mahanta">
+            <h3>Shri Keshab Mahanta</h3>
+            <div class="party AGP">ASSAM GANA PARISHAD</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Kishor Nath" data-party="BJP" data-district="Barkhola -[14]- Cachar
+
+" data-dob="22 Aug 1965
+" data-father="Late Promesh Chandra Nath
+" data-address="Shiv Bari Road, Tarapur, Silchar, Cachar, Assam Pin-788008">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_28_2018_03_32_05.jpg"
+                alt="Sri Kishor Nath">
+            <h3>Sri Kishor Nath</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Krishnendu Paul" data-party="BJP" data-district="Patharkandi -[2]- Sribhumi
+
+" data-dob="17 May 1973
+" data-father="Lt Kripesh Ranjan Paul
+" data-address="Patharkandi Road, P.O- Kanishail, Dist- Sribhumi, Pin-788711 (Assam)">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_19_2018_05_42_57.jpg"
+                alt="Shri Krishnendu Paul">
+            <h3>Shri Krishnendu Paul</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Kushal Dowari" data-party="BJP" data-district="Thowra -[107]- Sivasagar
+
+" data-dob="01 Jul 1966
+" data-father="Late Akoni Dowari
+" data-address="Sivasagar Piolee Nagar, A.T. Road, P.O.-Namtial Pather, P.S.-Sivasagar, District-Sivasagar (Assam)">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_05_03_45.jpg"
+                alt="Sri Kushal Dowari">
+            <h3>Sri Kushal Dowari</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Maheswar Baro" data-party="BPF" data-district="Kalaigaon -[65]- Darrang
+
+" data-dob="14 Feb 1968
+" data-father="Late Bireswar Baro
+" data-address="Vill.- Majarchuburi P.O. - Khoirabari Dist. - Udalguri (BTC).">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_04_48_57.jpg"
+                alt="Sri Maheswar Baro">
+            <h3>Sri Maheswar Baro</h3>
+            <div class="party BPF">BODOLAND PEOPLE'S FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Majendra Narzary" data-party="BPF" data-district="Gossaigoan -[28]- Kokrajhar
+
+" data-dob="15 May 1953
+" data-father="Late Hagol Narzary
+" data-address="Gossaigoan town, W/No-4, P.O & P.S-Gossaigoan, Dist-Kokrajhar, BTAD Assam.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/02_01_2019_05_14_36.JPG"
+                alt="Sri Majendra Narzary">
+            <h3>Sri Majendra Narzary</h3>
+            <div class="party BPF">BODOLAND PEOPLE'S FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Mamun Imdadul Haque Chawdhury" data-party="AIUDF" data-district="Naoboicha -[110]- Lakhimpur
+
+" data-dob="27 May 2019
+" data-father="Abdul Quadir
+" data-address="Vill+P.o.-Daulatpur ,Mouza-Laluk P.S.-Bihpuria ,Dist.-Lakhimpur .Pin-787054 Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_05_2019_11_14_45.jpg"
+                alt="Sri Mamun Imdadul Haque Chawdhury">
+            <h3>Sri Mamun Imdadul Haque Chawdhury</h3>
+            <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Maneswar Brahma" data-party="BPF" data-district="Barama -[62]- Baksa
+
+" data-dob="28 May 2019
+" data-father="Shri Mani Ram Brahma
+" data-address="Village-Kaljar, P.O.Barama, Sub Division-Mushalpur Sadar, District-Baksa, Assam"="Baksa">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_05_31_41.JPG"
+                alt="Sri Maneswar Brahma">
+            <h3>Sri Maneswar Brahma</h3>
+            <div class="party BPF">BODOLAND PEOPLE'S FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Dr. Mansing Rongpi" data-party="BJP" data-district="BAITHALANGSO -[20]- Karbi Anglong
+
+" data-dob="07 Oct 1958
+" data-father="Late Dhaniram Rongpi
+" data-address="Vill. Hongkram Sarsing Habai, P.O. Hangkram, P.S. Baithalangso, Dist. Karbi Anglong, Assam,Pin. 782450">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_28_2018_04_53_58.JPG"
+                alt="Dr. Mansing Rongpi">
+            <h3>Dr. Mansing Rongpi</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Mihir Kanti Shome" data-party="BJP" data-district="Udharbond -[12]- Cachar
+
+" data-dob="02 Aug 1966
+" data-father="Late Mohitush Shome
+" data-address="Vill.-Kumbhirgram Airport, P.O.-Kmbhirgram Airport P.S.-Udharbond, District-Cachar (Assam) Pin-788109">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_20_2018_05_18_08.jpg"
+                alt="Shri Mihir Kanti Shome">
+            <h3>Shri Mihir Kanti Shome</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Dr. Motiur Rohman Mondal" data-party="INC" data-district="MANKACHAR -[21]- Dhubri
+
+" data-dob="28 Dec 2018
+" data-father="Late Ismail Hussain Mondal
+" data-address="VILL. MAHAMAYA MAGAR,PO FULURCHAR PS SOUTH SALMARA DIST DHUBRIr">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_28_2018_05_07_38.jpg"
+                alt="Dr. Motiur Rohman Mondal">
+            <h3>Dr. Motiur Rohman Mondal</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Mrinal Saikia" data-party="BJP" data-district="Khumtai -[96]- Golaghat
+
+" data-dob="28 Jul 1966
+" data-father="Late Gangadhar Saikia
+" data-address="P.O.-Na-bheta, Jogibari gaon, District-Golaghat, Assam, Pin-785621">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_02_46_31.jpg"
+                alt="Shri Mrinal Saikia">
+            <h3>Shri Mrinal Saikia</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Naba Kumar Doley" data-party="BJP" data-district="DHAKUAKHANA -[112]- Lakhimpur
+
+" data-dob="17 Jul 1971" data-father="LATE PARAMANANDA DOLEY
+" data-address="KONWAR GAON, WARD NO:6, DHAKUAKHANA, LAKHIMPUR, PIN:787055, ASSAM
+
+">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/09_13_2024_01_42_44.jpeg"
+                alt="Shri Naba Kumar Doley">
+            <h3>Shri Naba Kumar Doley</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Smt. Nabanita Handique" data-party="BJP" data-district="Sonari -[106]- Sivasagar
+
+" data-dob="27 Nov 2019
+"
+            data-father="" data-address="No 1 kathiakhunda village p.O & P.S Sapekhati, District Charaideo, Assam, Pin 785692">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/11_27_2019_12_59_36.jpg"
+                alt="Smt. Nabanita Handique">
+            <h3>Smt. Nabanita Handique</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Nandita Das" data-party="INC" data-district="Boko -[48]- Kamrup
+
+" data-dob="23 Oct 1969
+"
+            data-father="Late Kartic Chandra Das
+" data-address="House No.-16,Lachit Barpukan Path, Near Tetelia Nursery P.O.-Gotanagar, Guwahati, Assam.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_03_24_44.jpg"
+                alt="Shri Nandita Das">
+            <h3>Shri Nandita Das</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Narayan Deka" data-party="BJP" data-district="Barkhetry -[60]- Nalbari
+
+" data-dob="28 May 2019
+"
+            data-father="Nabin Deka
+" data-address="Village- Howlighat, Mouza- Madhyam Barkhetri, PO & PS- Mukalmua, Dist- Nalbari, Assam Pan No- 781126">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_05_44_39.JPG"
+                alt="Sri Narayan Deka">
+            <h3>Sri Narayan Deka</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Naren Sonowal (Botali)" data-party="BJP" data-district="Naharkatia -[120]- Dibrugarh
+
+" data-dob="10 Feb 1960
+"
+            data-father="Late Sabil Sonowal
+" data-address="Dighola Pather Gaon, P.O. & P.S.-Naharkatia, District-Dibrugarh,Assam.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_02_22_12.jpg"
+                alt="Sri Naren Sonowal (Botali)">
+            <h3>Sri Naren Sonowal (Botali)</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Nazrul Hoque" data-party="AIUDF" data-district="Dhubri -[23]- Dhubri
+
+" data-dob="31 Jan 1970
+"
+            data-father="Shri Karimulla Bepari
+" data-address="Raja Ram Mohan Ray Road, Ward No.-1, P.O. & P.S.-Dhubri, District-Dhubri, Assam Pin-783301">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_31_2018_05_42_54.jpg"
+                alt="Shri Nazrul Hoque">
+            <h3>Shri Nazrul Hoque</h3>
+            <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Dr. Nazrul Islam" data-party="INC" data-district="LAHARIGHAT -[81]- Morigaon
+
+" data-dob="12 Aug 1949
+"
+            data-father="" data-address="Village-Ulubari, P.O.-Doloigaon, District-Marigaon (Assam)">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_02_24_11.jpg"
+                alt="Dr. Nazrul Islam">
+            <h3>Dr. Nazrul Islam</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Nijam Uddin Choudhury" data-party="AIUDF" data-district="Algapur -[8]- Hailakandi
+
+" data-dob="31 Dec 1972
+"
+            data-father="Late Ishub Ali Choudhury
+" data-address="Village-Panchgram, P.O. & P.S.-Panchgram, District-hailakandi, Assam Pin-788802">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_20_2018_04_38_28.jpg"
+                alt="Shri Nijam Uddin Choudhury">
+            <h3>Shri Nijam Uddin Choudhury</h3>
+            <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Nizanur Rahman" data-party="AIUDF" data-district="Gauripur -[24]- Dhubri
+
+" data-dob="21 Dec 1972
+"
+            data-father="Shri Nurazzaman S.K.
+" data-address="Vill.-Dampur, P.O.-Alomganj, P.S.-Kazigaon, District-Kokrajhar (Assam)">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_31_2018_05_51_02.jpg"
+                alt="Shri Nizanur Rahman">
+            <h3>Shri Nizanur Rahman</h3>
+            <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Dr. Numal Momin" data-party="BJP" data-district="BOKAJAN -[17]- Karbi Anglong
+
+" data-dob="25 Feb 1972
+"
+            data-father="Lt. Bikram Raddly Momin
+" data-address="Village Dilawjan P.O. Japarajan P.S. Bokajan Dist Karbi Anglong Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/09_05_2024_02_08_06.PNG"
+                alt="Dr. Numal Momin">
+            <h3>Dr. Numal Momin</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Mohd. Nurul Huda" data-party="INC" data-district="RUPOHIHAT -[85]- Nagaon
+
+" data-dob="24 Jan 1965
+"
+            data-father="Late Ambaz Ali Forazi.
+" data-address="Village - Rawmari, P.O. - Rawmari, P.S. - Rupahihat, District - Nagaon. Assam Pin- 782125">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_05_23_24.jpg"
+                alt="Mohd. Nurul Huda">
+            <h3>Mohd. Nurul Huda</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Pabindra Deka" data-party="AGP" data-district="Patacharkuchi -[42]- Barpeta
+
+" data-dob="27 May 2019
+"
+            data-father="Late Rajendra Deka
+" data-address="Village-Jalkhana, PO Jalkhana, Dist. Nalbari, Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_01_55_22.jpg"
+                alt="Sri Pabindra Deka">
+            <h3>Sri Pabindra Deka</h3>
+            <div class="party AGP">ASSAM GANA PARISHAD</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Padma Hazarika" data-party="BJP" data-district="Sootea -[75]- Biswanath
+
+" data-dob="06 Jun 1962
+"
+            data-father="Late Gunadhar Hazarika
+" data-address="Village Kacharigaon, PS & PO Sootea, Dist. Biswanath Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_05_2019_11_22_49.jpg"
+                alt="Shri Padma Hazarika">
+            <h3>Shri Padma Hazarika</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Pijush Hazarika" data-party="BJP" data-district="Jagiroad -[79]- Morigaon
+
+" data-dob="17 Jun 1977
+"
+            data-father="Late Sishu Ram Hazarika
+" data-address="Word No.1, Garmari, Raha, P.O & P.S-Raha, Dist.-Nagaon(Assam).">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/09_05_2024_12_12_45.jpeg"
+                alt="Shri Pijush Hazarika">
+            <h3>Shri Pijush Hazarika</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Prafulla Kumar Mahanta" data-party="AGP" data-district="BARHAMPUR -[87]- Nagaon
+
+" data-dob="23 Dec 1952
+"
+            data-father="Shri Deba Kanta Mahanta
+" data-address="Sankar Mandir Road, Amolapatti, Nagaon (Assam).">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_04_11_13.JPG"
+                alt="Sri Prafulla Kumar Mahanta">
+            <h3>Sri Prafulla Kumar Mahanta</h3>
+            <div class="party AGP">ASSAM GANA PARISHAD</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Smt. Pramila Rani Brahma" data-party="BPF" data-district="Kokrajhar East -[30]- Kokrajhar
+
+" data-dob="01 Feb 2019
+"
+            data-father="Late K. P. Brahma
+" data-address="Cottage No.99, Old MLA's Hostel,Dispur, Guwahati-6.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/02_01_2019_05_40_12.jpg"
+                alt="Smt. Pramila Rani Brahma">
+            <h3>Smt. Pramila Rani Brahma</h3>
+            <div class="party BPF">BODOLAND PEOPLE'S FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Pranab Kalita" data-party="BJP" data-district="Palashbari -[50]- Kamrup
+
+" data-dob="27 May 2019
+"
+            data-father="Lt Thanu Ram Kalita
+" data-address="Vill &PO Rangamati, PS Palashbari In the District of Kamrup, Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_02_31_54.jpg"
+                alt="Sri Pranab Kalita">
+            <h3>Sri Pranab Kalita</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Prasanta Phukan" data-party="BJP" data-district="Dibrugarh -[116]- Dibrugarh
+
+" data-dob="23 Jul 1954
+"
+            data-father="Lt. Nabin Ram Phukan
+" data-address="P.O.C.R. Building (Rupnagar), Milan Nagar, Dist: Dibrugarh, Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_03_17_16.jpg"
+                alt="Shri Prasanta Phukan">
+            <h3>Shri Prasanta Phukan</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+        </div>
+
+        <div class="member-card" data-name="Shri Prodip Hazarika" data-party="AGP" data-district="Amguri -[103]- Sivasagar
+
+" data-dob="01 Jan 1953
+"
+            data-father="Late Gonesh Hazarika
+" data-address="NAPAM SONOWAL GAON,PO-JALUK GAON,VIA-AMGURI,DIST- SIVASAGAR, ASSAM PIN-785680">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_05_2019_11_52_36.jpg"
+                alt="Shri Prodip Hazarika">
+            <h3>Shri Prodip Hazarika</h3>
+            <div class="party AGP">ASSAM GANA PARISHAD</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Promod Borthakur" data-party="BJP" data-district="Biswanath -[76]- Biswanath
+
+" data-dob="11 Feb 1964
+"
+            data-father="Late Jogen Borthakur
+" data-address="P.O.-Biswanath Chariali, Village-Koch Gaon, District-Biswanath (Assam)">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_05_13_42.jpg"
+                alt="Shri Promod Borthakur">
+            <h3>Shri Promod Borthakur</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Rabiram Narzary" data-party="BPF" data-district="Kokrajhar West -[29]- Kokrajhar
+
+" data-dob="31 May 1967
+"
+            data-father="Shri Maheswar Narzary
+" data-address="Rupathi Nwgwr, Kokrajhar Town, W/No-3, P.O. & P.S.-Kokrajhar, District-Kokrajhar, Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/02_01_2019_05_25_28.jpg"
+                alt="Shri Rabiram Narzary">
+            <h3>Shri Rabiram Narzary</h3>
+            <div class="party BPF">BODOLAND PEOPLE'S FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Dr. Rafiqul Islam" data-party="AIUDF" data-district="Jania -[44]- Barpeta
+
+" data-dob="03 Sep 1979
+"
+            data-father="Late Iman Ali
+" data-address="Vill-Kalgachia, P.O-Kalgachia, P.S-Kalgachia, District-Barpeta, Assam,Pin-781319">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/11_27_2019_01_02_48.jpg"
+                alt="Dr. Rafiqul Islam">
+            <h3>Dr. Rafiqul Islam</h3>
+            <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Rajdeep Goala" data-party="INC" data-district="LAKHIPUR -[13]- Cachar
+
+" data-dob="10 May 1984
+"
+            data-father="Late Dinesh Prasad Goala
+" data-address="PO. Pailapool, PS. Lakhipur, Dist. Cachar, Assam-788098">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_20_2018_05_55_42.jpg"
+                alt="Sri Rajdeep Goala">
+            <h3>Sri Rajdeep Goala</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Rama Kanta Dewri" data-party="BJP" data-district="MORIGAON -[80]- Morigaon
+
+" data-dob="02 Oct 1964
+"
+            data-father="Late Saruful Dewri
+" data-address="Vill. Nadoloibori, PO. Chabukdhara, PS. Mikirbheta, Dist. Morigaon, Assam Pin 782106">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_02_26_28.jpg"
+                alt="Shri Rama Kanta Dewri">
+            <h3>Shri Rama Kanta Dewri</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Ramendra Narayan Kalita" data-party="AGP" data-district="Guwahati West -[54]- Kamrup Metropolitan
+
+" data-dob="16 Apr 1958
+"
+            data-father="Late Mahendra Nath Kalita
+" data-address="House No. 376(ka),of ward no.40, west Jyoti Nagar, P.O. & P.S. - Chandmari, Guwahati -21">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_12_41_35.jpg"
+                alt="Shri Ramendra Narayan Kalita">
+            <h3>Shri Ramendra Narayan Kalita</h3>
+            <div class="party AGP">ASSAM GANA PARISHAD</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Ramkrishna Ghosh" data-party="BJP" data-district="Hojai -[91]- Hojai
+
+" data-dob="26 Jan 1963
+"
+            data-father="Late Nani Gopal Ghosh
+" data-address="Kalibari Hojai town, ward No 4, Satsanga Road, P.S. -Hojai, PO Hojai, Mouza: Hojai, District-Hojai, Assam PIN- 782345">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_04_2024_11_21_07.jpg"
+                alt="Shri Ramkrishna Ghosh">
+            <h3>Shri Ramkrishna Ghosh</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Ranjeet Kumar Dass" data-party="BJP" data-district="Sorbhog -[40]- Barpeta
+
+" data-dob="01 Dec 1965
+"
+            data-father="LATE ARBINDA DAS
+" data-address="Arabinda Complex, Barpeta Raod, Ward No.6 Dist. Barpeta (Assam) Pin : 781315.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_08_2019_01_32_57.jpg"
+                alt="Shri Ranjeet Kumar Dass">
+            <h3>Shri Ranjeet Kumar Dass</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Dr. Ranoj Pegu" data-party="BJP" data-district="Dhemaji -[113]- Dhemaji
+
+" data-dob="12 Feb 1962
+" data-father="Lt. Sishuram Pegu
+"
+            data-address="Chauldhua Baligaon Gogamukh Dhemaji Pin -787034 Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_04_18_19.jpg"
+                alt="Dr. Ranoj Pegu">
+            <h3>Dr. Ranoj Pegu</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Rekibuddin Ahmed" data-party="INC" data-district="CHAYGAON -[49]- Kamrup
+
+" data-dob="01 Jan 1975
+"
+            data-father="Lt. Mirjan Ali
+" data-address="Hatigaon Sijubar Idgah Road Ward No.60, P.O. & P.S. Hatigaon Guwahati 38 dist Kamrup">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_02_34_05.jpg"
+                alt="Shri Rekibuddin Ahmed">
+            <h3>Shri Rekibuddin Ahmed</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Renupoma Rajkhowa" data-party="AGP" data-district="Teok -[102]- Jorhat
+
+" data-dob="01 Jul 1955
+"
+            data-father="Late Lalit Rajkhowa
+" data-address="Teok Bongali Gaon, under Po. & PS. Teok 785112">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/11_27_2019_06_40_13.jpg"
+                alt="Shri Renupoma Rajkhowa">
+            <h3>Shri Renupoma Rajkhowa</h3>
+            <div class="party AGP">ASSAM GANA PARISHAD</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Rihon Daimari" data-party="BPF" data-district="Udalguri -[69]- Udalguri
+
+" data-dob="01 Jan 1960
+"
+            data-father="Late Shadhiram Daimari
+" data-address="Vill. Bekigaon, P.O. & P.S. Udalguri, Dist. Udalguri, Assam, Pin. 784509.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_04_29_40.jpg"
+                alt="Sri Rihon Daimari">
+            <h3>Sri Rihon Daimari</h3>
+            <div class="party BPF">BODOLAND PEOPLE'S FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Rituparna Baruah" data-party="BJP" data-district="Lahowal -[117]- Dibrugarh
+
+" data-dob="27 May 2019
+"
+            data-father="Lt. Brikudar Baruah
+" data-address="Banipur Dhekeri Gaon, PO. Banipur, Ps. & Dist. Dibrugarh, Assam 786003">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_02_58_55.jpg"
+                alt="Sri Rituparna Baruah">
+            <h3>Sri Rituparna Baruah</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Smt. Roselina Tirkey" data-party="INC" data-district="Sarupathar -[94]- Golaghat
+
+" data-dob="05 Jan 1982
+"
+            data-father="Shri Aklius Tirkey
+" data-address="Opposite Sacred Heart School, Ward No.-2, Dhodar Ali, Golaghat Town, P.O.-Golaghat, District-Golaghat (Assam)Pin-785621">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_03_22_45.jpg"
+                alt="Smt. Roselina Tirkey">
+            <h3>Smt. Roselina Tirkey</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Rupak Sarmah" data-party="BJP" data-district="NAWGONG -[86]- Nagaon
+
+" data-dob="06 Sep 1972
+"
+            data-father="Late Bolendra Nath Sarmah
+" data-address="Amulapatty, P.S. Road, Nagaon, Assam Pin-782001">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_25_2019_01_14_57.jpg"
+                alt="Shri Rupak Sarmah">
+            <h3>Shri Rupak Sarmah</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Rupjyoti Kurmi" data-party="INC" data-district="Mariani -[101]- Jorhat
+
+" data-dob="24 Jul 1977
+"
+            data-father="Lt. Cheniram Kurmi
+" data-address="Kothalguri T.E., P.O./P.S. Mariani, Jorhat, Assam.">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_04_2024_12_25_57.jpg"
+                alt="Shri Rupjyoti Kurmi">
+            <h3>Shri Rupjyoti Kurmi</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Mr. Sanjay Kishan" data-party="BJP" data-district="Tinsukia -[122]- Tinsukia
+
+" data-dob="26 Jan 1970
+"
+            data-father="Late Mohanlal Kishan
+" data-address="Bordoloi Nagar, Near Lake, PO & PS Tinsukia, Dist. Tinsukia, Assam, Pin- 786125">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_12_48_28.jpg"
+                alt="Mr. Sanjay Kishan">
+            <h3>Mr. Sanjay Kishan</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Satyabrat Kalita" data-party="AGP" data-district="Kamalpur -[56]- Kamrup
+
+" data-dob="27 May 2019
+"
+            data-father="Sri Hari Charan Deka
+" data-address="Vill. Kalmani, Under Post Office Madhukuchi, Under Rangia Police Station, Dist. Kamrup, Assam, Pin 781354">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_11_59_47.jpg"
+                alt="Sri Satyabrat Kalita">
+            <h3>Sri Satyabrat Kalita</h3>
+            <div class="party AGP">ASSAM GANA PARISHAD</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Sherman Ali Ahmed" data-party="INC" data-district="Baghbar -[45]- Barpeta
+
+" data-dob="01 Mar 1967
+"
+            data-father="Raushan Ali Ahmed
+" data-address="Vill & P.O.-Mandia,P.S.-Baghbar, District.-Barpeta, Assam. Mobile No : +91-95770-01802">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_05_2019_10_26_40.jpg"
+                alt="Shri Sherman Ali Ahmed">
+            <h3>Shri Sherman Ali Ahmed</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Shiladitya Dev" data-party="BJP" data-district="Hojai -[91]- Hojai
+
+" data-dob="06 Jun 2019
+"
+            data-father="Sri Subodh Chandra Dev
+" data-address="Ward No 9, Netaji Road, Lanka PO & PS Lanka, Dist Hojai, Assam-782446">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_04_09_37.jpg"
+                alt="Sri Shiladitya Dev">
+            <h3>Sri Shiladitya Dev</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Sibu Misra" data-party="BJP" data-district="Lumding -[92]- Hojai
+
+" data-dob="29 Jul 1967
+"
+            data-father="Late Subodh Ranjan Misra
+" data-address="Mistry Patty, P.O.-Lumding District-Nagaon(Hojai) Pin-782447">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_08_2019_01_45_24.jpg"
+                alt="Shri Sibu Misra">
+            <h3>Shri Sibu Misra</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Siddhartha Bhattacharya" data-party="BJP" data-district="Guwahati East -[53]- Kamrup Metropolitan
+
+" data-dob="10 Jun 1961
+"
+            data-father="Late Gauri Sankar Bhattacharya
+" data-address="SSagar Plaza, G.S. Road, P.O-Ulubari, Guwahati-781007
+
+">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_01_11_42.jpg"
+                alt="Shri Siddhartha Bhattacharya">
+            <h3>Shri Siddhartha Bhattacharya</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Sukur Ali Ahmed" data-party="INC" data-district="Chenga -[47]- Barpeta
+
+" data-dob="27 May 2019
+"
+            data-father="Jahir Uddin
+" data-address="Vill. Pub Mahachara NC, Po. Kachumara, PS. Kachumara, Dist. Barpeta, Pin 781127 Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_03_49_59.jpg"
+                alt="Sri Sukur Ali Ahmed">
+            <h3>Sri Sukur Ali Ahmed</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Sum Ronghang" data-party="BJP" data-district="DIPHU -[19]- Karbi Anglong
+
+" data-dob="28 Dec 2018
+"
+            data-father="Lt. Pok-Oh Ronghang
+" data-address="Vill. Timikhola, Rajapathar, PO. Silputa Tiniali, PS. Bakulia, Dist. Karbi Anglong, Assam 782482">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_28_2018_04_37_33.JPG"
+                alt="Sri Sum Ronghang">
+            <h3>Sri Sum Ronghang</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Suman Haripriya" data-party="BJP" data-district="Hajo -[55]- Kamrup
+
+" data-dob="01 Jun 1979
+"
+            data-father="Shri Jiten Chakravarty
+" data-address="House No.-39, Bye lane-1, Sree Nagar, Christan Basti, Guwahati-5">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/08_29_2024_11_59_10.jpeg"
+                alt="Shri Suman Haripriya">
+            <h3>Shri Suman Haripriya</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Suren Phukan" data-party="BJP" data-district="Digboi -[123]- Tinsukia
+
+" data-dob="19 Oct 1965
+"
+            data-father="Late Tileswar Phukan
+" data-address="1 No. Assomiya Gaon, Tingrai Bazar, PO. Tingrai Bazar, PS. Digboi, Dist. Tinsukia (Assam)">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_05_2019_11_59_12.jpg"
+                alt="Shri Suren Phukan">
+            <h3>Shri Suren Phukan</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Suzam Uddin Laskar" data-party="AIUDF" data-district="Katlichera -[7]- Hailakandi
+
+" data-dob="01 Jul 1967
+"
+            data-father="Late Tazamul Ali Laskar
+" data-address="Vill.-Mahammedpur Part-II, P.S.-Lala, District-Hailakandi, Assam Pin-788163">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/12_20_2018_04_31_13.jpg"
+                alt="Shri Suzam Uddin Laskar">
+            <h3>Shri Suzam Uddin Laskar</h3>
+            <div class="party AIUDF">ALL INDIA UNITED DEMOCRATIC FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Tarun Gogoi" data-party="INC" data-district="Titabor -[100]- Jorhat
+
+" data-dob="01 Apr 1936
+"
+            data-father="Late Kamaleswar Gogoi
+" data-address="State Guest House No.-1, Khanapara, Guwahati Contact No.-0361-2360291">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_02_28_18.jpg"
+                alt="Sri Tarun Gogoi">
+            <h3>Sri Tarun Gogoi</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Terash Gowalla" data-party="BJP" data-district="Duliajan -[118]- Dibrugarh
+
+" data-dob="24 May 1974
+"
+            data-father="Mr. Kalindra Gowalla
+" data-address="Borguri, P.O.: Nawholia, Dist. Dibrugarh, Pin. 786191, Assam">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_06_2019_02_42_35.jpg"
+                alt="Shri Terash Gowalla">
+            <h3>Shri Terash Gowalla</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri THANESWAR BASUMATARY" data-party="BPF" data-district="Chapaguri -[63]- Baksa
+
+" data-dob="01 Dec 1966
+"
+            data-father="Late Golak Ch. Basumatary
+" data-address="Vill.-Daodhara, P.O.-Kamardwisa, P.S.-Simla, Mouza-Kaklabary District-Baksa, Pin-781330">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_04_53_23.jpg"
+                alt="Sri THANESWAR BASUMATARY">
+            <h3>Sri THANESWAR BASUMATARY</h3>
+            <div class="party BPF">BODOLAND PEOPLE'S FRONT</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Er. Utpal Borah" data-party="BJP" data-district="Gohpur -[78]- Sonitpur
+
+" data-dob="01 Sep 1966
+"
+            data-father="Late Mahendra Nath Borah
+" data-address="Vill.-Pub Kalita Gaon, P.O.-Kalabari, P.S:- Gohpur District -Biswanath, Assam Pin-784178">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/07_04_2019_03_38_01.jpg"
+                alt="Er. Utpal Borah">
+            <h3>Er. Utpal Borah</h3>
+            <div class="party BJP">BHARATIYA JANATA PARTY</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Sri Utpal Dutta" data-party="AGP" data-district="Lakhimpur -[111]- Lakhimpur
+
+" data-dob="01 Feb 1960
+"
+            data-father="Late Rebot Chandra Dutta
+" data-address="Quater No.-59, Old MLA Hostel, Dispur, Guwahati Assam, Pin-781006">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_06_2019_04_06_38.JPG"
+                alt="Sri Utpal Dutta">
+            <h3>Sri Utpal Dutta</h3>
+            <div class="party AGP">ASSAM GANA PARISHAD</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+
+        <div class="member-card" data-name="Shri Wazed Ali Choudhury" data-party="INC" data-district="Salmara South -[22]- Dhubri
+
+" data-dob="01 Jul 1959
+"
+            data-father="" data-address="Village-Birshing Part-II, P.O. & P.S.-Fakirganj, District-Dhubri">
+            <img src="https://cms.neva.gov.in/NeVA/AS/FileStructures//Member/06_04_2024_02_58_55.jpg"
+                alt="Shri Wazed Ali Choudhury">
+            <h3>Shri Wazed Ali Choudhury</h3>
+            <div class="party INC">INDIAN NATIONAL CONGRESS</div>
+            <p>
+                <button class="view-btn" onclick="openProfile(this)">view more</button>
+            </p>
+        </div>
+    </div>
+    </div>
+</div>
+    <div id="memberModal" class="modal-overlay">
+        <div class="modal-content" id="modalBody">
+        </div>
+    </div>
+
+    <script>
+        function openProfile(button) {
+            const card = button.closest('.member-card');
+            const name = card.dataset.name;
+            const party = card.dataset.party;
+            const district = card.dataset.district;
+            const dob = card.dataset.dob || "Not Available";
+            const father = card.dataset.father || "Not Available"; // New field
+            const address = card.dataset.address || "Not Available"; // New field
+            const imgSrc = card.querySelector('img').src;
+
+            document.getElementById('modalBody').innerHTML = `
+        <span class="modal-close" onclick="closeProfile()">&times;</span>
+        <div style="flex: 1;">
+            <img src="${imgSrc}" style="width:100%; border:2px solid var(--gamosa-red); padding:4px; background:#fff;">
+        </div>
+        <div style="flex: 2;" class="modal-info">
+            <h2>${name}</h2>
+            <div class="info-row"><span class="info-label">Father's Name</span>${father}</div>
+            <div class="info-row"><span class="info-label">Constituency / District</span>${district}</div>
+            <div class="info-row"><span class="info-label">Political Party</span>${party}</div>
+            <div class="info-row"><span class="info-label">Date of Birth</span>${dob}</div>
+            <div class="info-row"><span class="info-label">Permanent Address</span>${address}</div>
+        </div>
+    `;
+            document.getElementById('memberModal').style.display = 'flex';
+        }
+
+        function closeProfile() { document.getElementById('memberModal').style.display = 'none'; }
+        window.onclick = function (e) { if (e.target == document.getElementById('memberModal')) closeProfile(); }
+        const searchInput = document.getElementById("searchInput");
+        const partyFilter = document.getElementById("partyFilter");
+        const districtFilter = document.getElementById("districtFilter");
+        const cards = document.querySelectorAll(".member-card");
+
+        function applyFilters() {
+            const search = searchInput.value.toLowerCase();
+            const party = partyFilter.value;
+            const district = districtFilter.value;
+
+            cards.forEach(card => {
+                const matchSearch =
+                    card.dataset.name.toLowerCase().includes(search) ||
+                    card.innerText.toLowerCase().includes(search);
+
+                const matchParty =
+                    party === "all" || card.dataset.party === party;
+
+                const matchDistrict =
+                    district === "all" || card.dataset.district === district;
+
+                card.style.display =
+                    matchSearch && matchParty && matchDistrict ? "block" : "none";
+            });
+        }
+
+        searchInput.addEventListener("keyup", applyFilters);
+        partyFilter.addEventListener("change", applyFilters);
+        districtFilter.addEventListener("change", applyFilters);
+    </script>
+
+    <script>
+        function goBack() {
+            window.location.href = 'test.html?view=assembly';
+        }
+
+        function goHome() {
+            window.location.href = 'test.html'; // Assuming test.html is the home page
+        }
+    </script>
+
+</body>
+
+</html>
